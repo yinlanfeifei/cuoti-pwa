@@ -1,0 +1,178 @@
+/* ===== 错题本 PWA 全局样式（护眼风格，适合中学生） ===== */
+:root{
+  --bg:#f4f6f4;          /* 页面底色：低饱和浅灰绿 */
+  --card:#ffffff;
+  --primary:#3a6b5a;     /* 主色：护眼墨绿 */
+  --primary-light:#e6f0ec;
+  --text:#2b3a34;
+  --text-dim:#7a8a83;
+  --accent:#d98841;      /* 强调色：暖橙（仅用于重要标记） */
+  --red:#c0574f;         /* 未掌握 */
+  --yellow:#c9a03f;      /* 待巩固 */
+  --green:#4a8f6d;       /* 已掌握 */
+  --radius:14px;
+  --shadow:0 2px 8px rgba(43,58,52,.08);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html{font-size:16px;}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  background:var(--bg); color:var(--text);
+  max-width:560px; margin:0 auto; min-height:100vh;
+  padding-bottom:70px; /* 给底部导航留空间 */
+}
+/* ===== 顶部标题栏 ===== */
+header{
+  position:sticky; top:0; z-index:10;
+  background:var(--primary); color:#fff;
+  padding:14px 16px; display:flex; align-items:center; justify-content:space-between;
+}
+header h1{font-size:1.15rem; font-weight:600;}
+header .sub{font-size:.72rem; opacity:.85; margin-top:2px;}
+/* ===== 通用容器 ===== */
+.page{display:none; padding:14px;}
+.page.active{display:block;}
+.card{
+  background:var(--card); border-radius:var(--radius);
+  box-shadow:var(--shadow); padding:14px; margin-bottom:12px;
+}
+/* ===== 首页科目入口 ===== */
+.subject-grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:12px;
+}
+.subject-card{
+  background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow);
+  padding:16px 14px; cursor:pointer; transition:transform .12s;
+  border-left:5px solid var(--primary);
+}
+.subject-card:active{transform:scale(.97);}
+.subject-card h3{font-size:1.05rem; margin-bottom:4px;}
+.subject-card .ver{font-size:.72rem; color:var(--text-dim);}
+.subject-card .stats{display:flex; gap:10px; margin-top:10px; font-size:.82rem;}
+.subject-card .stats b{font-size:1.1rem;}
+.subject-card .stats .total{color:var(--primary);}
+.subject-card .stats .todo{color:var(--accent);}
+/* ===== 统计条 ===== */
+.summary-bar{
+  display:flex; gap:10px; margin-bottom:14px;
+}
+.summary-bar .cell{
+  flex:1; background:var(--card); border-radius:var(--radius);
+  box-shadow:var(--shadow); text-align:center; padding:12px 4px;
+}
+.summary-bar .cell b{display:block; font-size:1.4rem; color:var(--primary);}
+.summary-bar .cell span{font-size:.75rem; color:var(--text-dim);}
+/* ===== 底部导航 ===== */
+nav.bottom-nav{
+  position:fixed; bottom:0; left:50%; transform:translateX(-50%);
+  width:100%; max-width:560px; z-index:10;
+  background:var(--card); display:flex; box-shadow:0 -2px 10px rgba(43,58,52,.08);
+}
+nav.bottom-nav button{
+  flex:1; background:none; border:none; padding:10px 0 12px;
+  font-size:.72rem; color:var(--text-dim); cursor:pointer;
+  display:flex; flex-direction:column; align-items:center; gap:2px;
+}
+nav.bottom-nav button .ico{font-size:1.25rem;}
+nav.bottom-nav button.active{color:var(--primary); font-weight:600;}
+/* ===== 按钮 ===== */
+.btn{
+  display:inline-block; border:none; border-radius:10px;
+  padding:11px 18px; font-size:.92rem; cursor:pointer;
+  background:var(--primary); color:#fff;
+}
+.btn:active{opacity:.85;}
+.btn.secondary{background:var(--primary-light); color:var(--primary);}
+.btn.danger{background:var(--red);}
+.btn.block{display:block; width:100%; text-align:center;}
+.btn-row{display:flex; gap:10px; margin-top:12px;}
+/* ===== 录入页 ===== */
+.upload-box{
+  border:2px dashed var(--primary); border-radius:var(--radius);
+  background:var(--primary-light); text-align:center;
+  padding:30px 16px; color:var(--primary); cursor:pointer;
+}
+.upload-box .big{font-size:2.2rem;}
+.upload-box p{margin-top:6px; font-size:.9rem;}
+input[type=file]{display:none;}
+.preview-img{width:100%; border-radius:10px; margin-top:12px;}
+select,input[type=text],textarea{
+  width:100%; padding:10px 12px; border:1px solid #d8e0dc;
+  border-radius:10px; font-size:.92rem; background:#fff; color:var(--text);
+  margin-top:6px;
+}
+label.field{display:block; font-size:.85rem; color:var(--text-dim); margin-top:12px;}
+/* ===== 错题列表 ===== */
+.filter-bar{position:sticky; top:64px; z-index:5; background:var(--bg); padding-bottom:8px;}
+.filter-bar .row{display:flex; gap:8px; margin-bottom:8px;}
+.filter-bar select{flex:1; margin-top:0; padding:8px;}
+.mistake-item{
+  background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow);
+  padding:12px 14px; margin-bottom:10px; cursor:pointer;
+  display:flex; gap:12px; align-items:flex-start;
+}
+.mistake-item .thumb{
+  width:64px; height:64px; object-fit:cover; border-radius:8px; flex-shrink:0;
+  background:var(--primary-light);
+}
+.mistake-item .info{flex:1; min-width:0;}
+.mistake-item .q{
+  font-size:.9rem; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+.mistake-item .meta{font-size:.72rem; color:var(--text-dim); margin-top:4px;}
+.badge{
+  display:inline-block; font-size:.68rem; padding:2px 8px; border-radius:20px;
+  color:#fff; margin-left:4px;
+}
+.badge.red{background:var(--red);} .badge.yellow{background:var(--yellow);} .badge.green{background:var(--green);}
+/* ===== 详情/复习 ===== */
+.detail-block{margin-top:14px;}
+.detail-block h4{
+  font-size:.82rem; color:var(--primary); margin-bottom:4px;
+  border-left:3px solid var(--primary); padding-left:8px;
+}
+.detail-block .content{font-size:.9rem; line-height:1.65; white-space:pre-wrap;}
+.variant-item{
+  background:var(--primary-light); border-radius:10px;
+  padding:10px 12px; margin-top:8px; font-size:.88rem;
+}
+.variant-item .ans{display:none; margin-top:6px; color:var(--green); border-top:1px dashed #b9cec6; padding-top:6px;}
+.variant-item.show .ans{display:block;}
+.mark-row{display:flex; gap:8px; margin-top:16px;}
+.mark-row button{
+  flex:1; border:none; border-radius:10px; padding:10px 0;
+  font-size:.85rem; cursor:pointer; color:#fff;
+}
+.mark-row .m0{background:var(--red);} .mark-row .m1{background:var(--yellow);} .mark-row .m2{background:var(--green);}
+/* ===== 复习模式卡片 ===== */
+.quiz-card{text-align:center; padding:24px 16px;}
+.quiz-card .subject-tag{font-size:.75rem; color:var(--text-dim);}
+.quiz-card .question{
+  font-size:1.02rem; line-height:1.8; margin:14px 0; text-align:left;
+  white-space:pre-wrap;
+}
+.hidden-answer{display:none;}
+.quiz-card.revealed .hidden-answer{display:block; text-align:left; margin-top:10px; font-size:.88rem; color:var(--green);}
+/* ===== 弹窗（loading / 提示） ===== */
+.overlay{
+  position:fixed; inset:0; background:rgba(30,40,36,.45); z-index:100;
+  display:none; align-items:center; justify-content:center;
+}
+.overlay.show{display:flex;}
+.dialog{
+  background:#fff; border-radius:16px; padding:22px 20px;
+  width:82%; max-width:340px; text-align:center;
+}
+.dialog h3{font-size:1rem; margin-bottom:10px;}
+.spinner{
+  width:38px; height:38px; border:4px solid var(--primary-light);
+  border-top-color:var(--primary); border-radius:50%;
+  margin:12px auto; animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+/* ===== 空状态 ===== */
+.empty{text-align:center; color:var(--text-dim); padding:40px 0; font-size:.88rem;}
+/* ===== 设置页 ===== */
+.sync-status{font-size:.8rem; color:var(--text-dim); margin-top:6px;}
+.sync-status.ok{color:var(--green);} .sync-status.err{color:var(--red);}
